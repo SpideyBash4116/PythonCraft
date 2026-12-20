@@ -1,6 +1,6 @@
 from ursina import *
 from ursina.prefabs.first_person_controller import FirstPersonController
-import math, random, time
+import math, random, time, os
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
@@ -12,7 +12,9 @@ def tex(filename):
     print("ICON MISSING:", path)
     return None
 
-app = Ursina()
+icon_path = os.path.expanduser('~/Desktop/Programs/Python Projects/PythonCraft').replace('\\', '/')
+
+app = Ursina(icon=icon_path)
 
 window.title = "PythonCraft - Survival"
 window.borderless = False
