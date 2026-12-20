@@ -47,7 +47,7 @@ Missing textures automatically fall back to solid colors instead of crashing.
 - Sword = 2 Planks + 1 Stick (Crafting Table required)
 
 ## Project Structure
-- main.py: Main game script
+- main.py: Main game script (find this in the versions to run it, you have to run it through terminal tho)
 - requirements.txt: Dependencies
 - README.md: Project info
 - *.png: Block textures and item icons
