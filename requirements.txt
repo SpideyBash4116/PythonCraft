@@ -1,1 +1,2 @@
 "ursina" | Out-File -Encoding utf8 requirements.txt
+"tkinter" | Out-File -Encoding utf8 requirements.txt
