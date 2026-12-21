@@ -1151,6 +1151,16 @@ def make_menu_text(text, y, scale, col):
 
 make_menu_text("PYTHONCRAFT", 0.34, 2, TEXT_CREAM)
 make_menu_text("Select a World", 0.24, 1.2, rgb(190, 150, 100))
+# Copyright / joke footer
+copyright_text = Text(
+    parent=menu,
+    text="copyright spideybash4116. please don't sue. please.",
+    origin=(0, 0),
+    position=(0, -0.42),          # sits near the bottom of the brown panel
+    scale=0.65,                   # small and unobtrusive
+    color=rgb(150, 120, 90)       # muted tan, blends with the panel
+)
+copyright_text.z = 0
 
 # World list container (rebuilt on demand)
 world_list_container = Entity(parent=menu, enabled=True)
