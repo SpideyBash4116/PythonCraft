@@ -305,72 +305,6 @@ def remove_block(pos):
 
 
 # =========================================================
-# ANTI-NOCLIP
-# =========================================================
-
-last_safe_position = Vec3(0, 0, 0)
-
-
-def player_inside_solid_block():
-    half_width = 0.35
-
-    px_min = player.x - half_width
-    px_max = player.x + half_width
-    pz_min = player.z - half_width
-    pz_max = player.z + half_width
-
-    py_min = player.y + 0.05
-    py_max = player.y + 1.8
-
-    min_x = math.floor(px_min - 0.5)
-    max_x = math.floor(px_max + 0.5)
-    min_z = math.floor(pz_min - 0.5)
-    max_z = math.floor(pz_max + 0.5)
-
-    min_y = math.floor(py_min) - 1
-    max_y = math.floor(py_max)
-
-    for x in range(min_x, max_x + 1):
-        for y in range(min_y, max_y + 1):
-            for z in range(min_z, max_z + 1):
-                pos = (x, y, z)
-
-                if pos not in world_data:
-                    continue
-
-                overlaps_x = (
-                    px_max > x - 0.48
-                    and px_min < x + 0.48
-                )
-
-                overlaps_y = (
-                    py_max > y + 0.02
-                    and py_min < y + 0.98
-                )
-
-                overlaps_z = (
-                    pz_max > z - 0.48
-                    and pz_min < z + 0.48
-                )
-
-                if overlaps_x and overlaps_y and overlaps_z:
-                    return True
-
-    return False
-
-
-def anti_noclip():
-    global last_safe_position
-
-    if player_inside_solid_block():
-        player.position = Vec3(last_safe_position)
-        player.air_time = 0
-        player.velocity = Vec3(0, 0, 0)
-    else:
-        last_safe_position = Vec3(player.position)
-
-
-# =========================================================
 # ORES
 # =========================================================
 
@@ -1369,8 +1303,6 @@ def update():
 
     bedrock_floor.x = player.x
     bedrock_floor.z = player.z
-
-    anti_noclip()
 
     chunk_update_timer += time.dt
 
