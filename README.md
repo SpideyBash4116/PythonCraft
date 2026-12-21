@@ -20,11 +20,14 @@ A survival voxel game built with Python and Ursina Engine.
 
 Install with:
     pip install ursina
+    pip install tkinter
 
 ## Running
 Keep all PNG textures/icons (grass.png, stone.png, wood.png, planks.png, stick.png, axe.png, pickaxe.png, sword.png, table.png, dirt.png, leaf.png, water.png, heart.png) in the same folder as main.py, then run:
 
     python main.py
+
+(Alternatively and more recommended, try running the launcher.py file)
 
 Missing textures automatically fall back to solid colors instead of crashing.
 
