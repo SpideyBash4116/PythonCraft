@@ -350,7 +350,8 @@ class PythonCraftLauncher(tk.Tk):
 
         self.title_label.config(text=self.selected.name)
         self.subtitle_label.config(
-            text="PythonCraft release" if self.selected.name.startswith("pc" or "inf")
+            text="PythonCraft release" if self.selected.name.startswith("pc")
+	    text="PythonCraft infinite world release" if self.selected.name.startswith("inf")
 	    elif "Nightly release" if self.selected.name.startswith("nht")
             else "Development / internal build"
         )
