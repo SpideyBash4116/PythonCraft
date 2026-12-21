@@ -349,12 +349,15 @@ class PythonCraftLauncher(tk.Tk):
         entry = get_entry_point(self.selected)
 
         self.title_label.config(text=self.selected.name)
-        self.subtitle_label.config(
-            text="PythonCraft release" if self.selected.name.startswith("pc")
-	    text="PythonCraft infinite world release" if self.selected.name.startswith("inf")
-	    elif "Nightly release" if self.selected.name.startswith("nht")
-            else "Development / internal build"
-        )
+        if self.selected.name.startswith("pc"):
+            subtitle = "PythonCraft release"
+        elif self.selected.name.startswith("inf"):
+            subtitle = "PythonCraft infinite world release"
+        elif self.selected.name.startswith("nht"):
+            subtitle = "Nightly release"
+        else:
+            subtitle = "Development / internal build"
+        self.subtitle_label.config(text=subtitle)
         self.info_vars["entry"].set(entry.name if entry else "missing")
         self.info_vars["files"].set(str(count_py_files(self.selected)))
         self.info_vars["modified"].set(folder_modified(self.selected))
